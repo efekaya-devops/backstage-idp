@@ -401,3 +401,102 @@ spec:
   lifecycle: production
   owner: group:platform-team
   system: logistics
+---
+# Self-hosted AI model catalogue: the models the "AI Model Access" template
+# offers. Each one runs once on the platform behind one AI gateway; a team gets
+# an endpoint, an API key and its own token and request limits per model.
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: ai-platform
+  title: Sovereign AI platform
+  description: >-
+    Self-hosted LLMs behind one OpenAI-compatible gateway (Envoy AI Gateway).
+    Models run in the platform's own cluster, so prompts and data never leave
+    it. Teams self-serve access with the "AI Model Access" template.
+  tags: [ai, llm, sovereign]
+spec:
+  owner: group:platform-team
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: qwen-0-5b
+  title: Qwen2.5 0.5B Instruct (CPU)
+  description: >-
+    Small instruction model with tool calling. Runs on CPU (llama.cpp, 4-bit),
+    always on and cheap: for trying out agents, classification and extraction.
+  tags: [ai-model, tool-calling, cpu]
+  annotations:
+    platform/model-context: '4096'
+    platform/model-runtime: llama.cpp
+  links:
+    - url: https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF
+      title: Model card
+spec:
+  type: ai-model
+  lifecycle: production
+  owner: group:platform-team
+  system: ai-platform
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: qwen-7b
+  title: Qwen2.5 7B Instruct (GPU)
+  description: >-
+    General-purpose model with strong tool calling for agents. Runs on the GPU
+    pool (vLLM, AWQ 4-bit on one NVIDIA T4). 8k context.
+  tags: [ai-model, tool-calling, gpu]
+  annotations:
+    platform/model-context: '8192'
+    platform/model-runtime: vllm
+  links:
+    - url: https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-AWQ
+      title: Model card
+spec:
+  type: ai-model
+  lifecycle: production
+  owner: group:platform-team
+  system: ai-platform
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: llama-8b
+  title: Llama 3.1 8B Instruct (GPU)
+  description: >-
+    Meta's 8B instruction model, tool calling supported. Runs on the GPU pool
+    (vLLM). Llama 3.1 Community License.
+  tags: [ai-model, tool-calling, gpu]
+  annotations:
+    platform/model-context: '8192'
+    platform/model-runtime: vllm
+  links:
+    - url: https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct
+      title: Model card
+spec:
+  type: ai-model
+  lifecycle: experimental
+  owner: group:platform-team
+  system: ai-platform
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: bge-m3
+  title: BGE-M3 embeddings (CPU)
+  description: >-
+    Multilingual embedding model (Dutch included) for retrieval-augmented
+    generation and enterprise search. Runs on CPU.
+  tags: [ai-model, embeddings, cpu]
+  annotations:
+    platform/model-runtime: llama.cpp
+  links:
+    - url: https://huggingface.co/BAAI/bge-m3
+      title: Model card
+spec:
+  type: ai-model
+  lifecycle: experimental
+  owner: group:platform-team
+  system: ai-platform
