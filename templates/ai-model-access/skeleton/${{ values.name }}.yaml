@@ -1,0 +1,22 @@
+# Team access to a self-hosted model. The platform composes the API key, the
+# gateway route, the key check and the limits from this claim.
+apiVersion: platform.example.org/v1alpha1
+kind: ModelAccess
+metadata:
+  name: ${{ values.name }}
+  namespace: ${{ values.team }}-${{ values.environment }}
+spec:
+  model: ${{ values.model }}
+  tokensPerMinute: ${{ values.tokensPerMinute }}
+  requestsPerMinute: ${{ values.requestsPerMinute }}
+  keyDelivery:
+    target: ${{ values.keyDelivery }}
+{%- if values.keyDelivery == "azure-keyvault" %}
+    vaultName: ${{ values.vaultName }}
+{%- elif values.keyDelivery == "aws-secrets-manager" %}
+    region: ${{ values.awsRegion }}
+{%- elif values.keyDelivery == "hashicorp-vault" %}
+    path: ${{ values.vaultPath }}
+{%- endif %}
+  team: ${{ values.team }}
+  environment: ${{ values.environment }}

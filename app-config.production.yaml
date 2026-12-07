@@ -132,6 +132,10 @@ catalog:
       rules:
         - allow: [Template]
     - type: url
+      target: https://github.com/efekaya-devops/backstage-idp/blob/main/templates/ai-model-access/template.yaml
+      rules:
+        - allow: [Template]
+    - type: url
       target: https://github.com/efekaya-devops/backstage-idp/blob/main/examples/org.yaml
       rules:
         - allow: [User, Group, System]

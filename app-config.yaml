@@ -100,6 +100,10 @@ catalog:
       target: ../../templates/openchoreo-deployment-blueprint/template.yaml
       rules:
         - allow: [Template]
+    - type: file
+      target: ../../templates/ai-model-access/template.yaml
+      rules:
+        - allow: [Template]
     # showcase data for the Applications page
     - type: file
       target: ../../examples/showcase.yaml
