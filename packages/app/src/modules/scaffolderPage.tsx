@@ -54,7 +54,7 @@ const useBannerStyles = makeStyles(theme => {
   };
 });
 
-// The hosted demo is read-only: so pressing Create shows a notice instead of running the template. That's deliberate - the walkthrough recordings show the path actually completing.
+// The hosted demo is read-only: pressing Create shows a notice instead of running the template.
 // Only renders where it's true: app.readOnlyDemo is set in
 // app-config.production.yaml, so a local `yarn start` - where the scaffolder
 // really does work - shows nothing. Announcing a 403 that isn't going to happen
@@ -68,12 +68,11 @@ const ReadOnlyNotice = () => {
       <ErrorOutlineIcon className={classes.icon} />
       <div>
         <Typography variant="subtitle2" className={classes.title}>
-          Read-only demo — Create is switched off, and that is expected
+          Read-only demo — Create is switched off
         </Typography>
         <Typography variant="body2" color="textPrimary">
           The hosted demo is read-only: pressing Create shows a notice instead
-          of running the template. That's deliberate - the walkthrough
-          recordings show the path actually completing.
+          of running the template.
         </Typography>
       </div>
     </Paper>
