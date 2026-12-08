@@ -16,16 +16,15 @@ import { configApiRef, useApi } from '@backstage/core-plugin-api';
 // so this is the only /create route
 const HIDDEN_TAGS = ['manage', 'edit'];
 
-// spec.type values used by the templates in templates/
+// three rows of three, by template name; a new template lands under "Other templates"
 const GROUPS: [string, string[]][] = [
-  ['Golden paths', ['service', 'ai']],
-  ['Applications on OpenChoreo', ['openchoreo']],
-  ['Blueprints', ['blueprint', 'building-block']],
-  ['Infrastructure', ['infrastructure']],
+  ['Golden paths', ['golden-path', 'ai-model-access', 'openchoreo-namespace']],
+  ['Blueprints', ['blueprint-webapp-platform', 'cicd-building-block', 'openchoreo-deployment-blueprint']],
+  ['Infrastructure', ['azure-aks-cluster', 'aws-eks-cluster', 'stackit-ske-cluster']],
 ];
-const GROUP_FILTERS = GROUPS.map(([title, types]) => ({
+const GROUP_FILTERS = GROUPS.map(([title, names]) => ({
   title,
-  filter: (e: Entity) => types.includes(e.spec?.type as string),
+  filter: (e: Entity) => names.includes(e.metadata.name),
 }));
 
 // light-theme red is darker than palette.error.main so the heading clears 4.5:1 on the tinted paper
