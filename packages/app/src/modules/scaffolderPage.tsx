@@ -16,16 +16,15 @@ import { configApiRef, useApi } from '@backstage/core-plugin-api';
 // so this is the only /create route
 const HIDDEN_TAGS = ['manage', 'edit'];
 
-// spec.type values used by the templates in templates/
-const GROUPS = [
-  ['service', 'Golden paths'],
-  ['openchoreo', 'Applications on OpenChoreo'],
-  ['blueprint', 'Blueprints'],
-  ['building-block', 'Building blocks'],
-  ['infrastructure', 'Infrastructure'],
-].map(([type, title]) => ({
+// three rows of three, by template name; a new template lands under "Other templates"
+const GROUPS: [string, string[]][] = [
+  ['Golden paths', ['golden-path', 'ai-model-access', 'openchoreo-namespace']],
+  ['Blueprints', ['blueprint-webapp-platform', 'cicd-building-block', 'openchoreo-deployment-blueprint']],
+  ['Infrastructure', ['azure-aks-cluster', 'aws-eks-cluster', 'stackit-ske-cluster']],
+];
+const GROUP_FILTERS = GROUPS.map(([title, names]) => ({
   title,
-  filter: (e: Entity) => e.spec?.type === type,
+  filter: (e: Entity) => names.includes(e.metadata.name),
 }));
 
 // light-theme red is darker than palette.error.main so the heading clears 4.5:1 on the tinted paper
@@ -89,7 +88,7 @@ const scaffolderPage = PageBlueprint.make({
       <>
         <ReadOnlyNotice />
         <ScaffolderPage
-          groups={GROUPS}
+          groups={GROUP_FILTERS}
           headerOptions={{
             title: 'Create',
             subtitle:
