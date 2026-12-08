@@ -17,15 +17,15 @@ import { configApiRef, useApi } from '@backstage/core-plugin-api';
 const HIDDEN_TAGS = ['manage', 'edit'];
 
 // spec.type values used by the templates in templates/
-const GROUPS = [
-  ['service', 'Golden paths'],
-  ['openchoreo', 'Applications on OpenChoreo'],
-  ['blueprint', 'Blueprints'],
-  ['building-block', 'Building blocks'],
-  ['infrastructure', 'Infrastructure'],
-].map(([type, title]) => ({
+const GROUPS: [string, string[]][] = [
+  ['Golden paths', ['service', 'ai']],
+  ['Applications on OpenChoreo', ['openchoreo']],
+  ['Blueprints', ['blueprint', 'building-block']],
+  ['Infrastructure', ['infrastructure']],
+];
+const GROUP_FILTERS = GROUPS.map(([title, types]) => ({
   title,
-  filter: (e: Entity) => e.spec?.type === type,
+  filter: (e: Entity) => types.includes(e.spec?.type as string),
 }));
 
 // light-theme red is darker than palette.error.main so the heading clears 4.5:1 on the tinted paper
@@ -89,7 +89,7 @@ const scaffolderPage = PageBlueprint.make({
       <>
         <ReadOnlyNotice />
         <ScaffolderPage
-          groups={GROUPS}
+          groups={GROUP_FILTERS}
           headerOptions={{
             title: 'Create',
             subtitle:
