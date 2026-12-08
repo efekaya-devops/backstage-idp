@@ -18,8 +18,8 @@ const HIDDEN_TAGS = ['manage', 'edit'];
 
 // three rows of three, by template name; a new template lands under "Other templates"
 const GROUPS: [string, string[]][] = [
-  ['Golden paths', ['golden-path', 'ai-model-access', 'openchoreo-namespace']],
-  ['Blueprints', ['blueprint-webapp-platform', 'cicd-building-block', 'openchoreo-deployment-blueprint']],
+  ['Golden paths', ['golden-path', 'openchoreo-namespace', 'openchoreo-deployment-blueprint']],
+  ['AI & blueprints', ['ai-model-access', 'blueprint-webapp-platform', 'cicd-building-block']],
   ['Infrastructure', ['azure-aks-cluster', 'aws-eks-cluster', 'stackit-ske-cluster']],
 ];
 const GROUP_FILTERS = GROUPS.map(([title, names]) => ({
