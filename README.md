@@ -160,3 +160,9 @@ templates/golden-path/      the golden path
 templates/*/                building blocks, blueprints, infrastructure and OpenChoreo templates
 app-config.yaml             catalog locations, kubernetes, techdocs
 ```
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+More platform engineering tools: [platform-engineering-toolkit](https://github.com/efekaya-devops/platform-engineering-toolkit). Help: [efekaya.io](https://efekaya.io).
